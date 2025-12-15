@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+        <html xmlns:th="http://www.thymeleaf.org">
+        <head>
+        <title>Step 4: Summary</title>
+</head>
+<body>
+<h1>Travel Insurance - Step 4/4</h1>
+<h2>Review and Confirm Purchase</h2>
+
+<div style="border: 2px solid green; padding: 20px; margin-bottom: 20px;">
+    <h3>Policy Details:</h3>
+    <p><strong>Coverage:</strong> <span th:text="${insuranceRequest.coverageType}"></span>, <span th:text="${insuranceRequest.areaOfTravel}"></span></p>
+    <p><strong>Travel Period:</strong> <span th:text="${insuranceRequest.startDate}"></span> to <span th:text="${insuranceRequest.endDate}"></span></p>
+    <p><strong>Selected Plan:</strong> <span th:text="${insuranceRequest.selectedPlan}"></span></p>
+    <p><strong>TOTAL PREMIUM DUE:</strong> RM <span th:text="${#numbers.formatDecimal(insuranceRequest.finalPrice, 1, 'COMMA', 2, 'POINT')}" style="font-size: 1.5em; color: green;"></span></p>
+</div>
+
+<div style="border: 1px solid gray; padding: 20px;">
+    <h3>Customer Details (Derived Data Included):</h3>
+    <p><strong>Name:</strong> <span th:text="${insuranceRequest.fullName}"></span></p>
+    <p><strong>NRIC:</strong> <span th:text="${insuranceRequest.nric}"></span></p>
+    <p><strong>Date of Birth (Derived):</strong> <span th:text="${insuranceRequest.dateOfBirth}"></span></p>
+    <p><strong>Gender (Derived):</strong> <span th:text="${insuranceRequest.gender}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${insuranceRequest.email}"></span></p>
+    <p><strong>Mobile:</strong> <span th:text="${insuranceRequest.mobileNo}"></span></p>
+    <p><strong>Address:</strong> <span th:text="${insuranceRequest.address1}"></span>, <span th:text="${insuranceRequest.address2}"></span>, <span th:text="${insuranceRequest.postCode}"></span></p>
+</div>
+
+<form th:action="@{/confirm}" method="post">
+    <p>By confirming, you agree to purchase the policy for the stated premium.</p>
+    <button type="submit">Confirm Purchase & Save to DB</button>
+</form>
+</body>
+</html></title>
+</head>
+<body>
+
+</body>
+</html>

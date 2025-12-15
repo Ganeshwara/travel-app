@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+        <html xmlns:th="http://www.thymeleaf.org">
+        <head>
+        <title>Step 3: Customer Details</title>
+</head>
+<body>
+<h1>Travel Insurance - Step 3/4</h1>
+<h2>Enter Customer Details</h2>
+<p>Selected Plan: <span th:text="${insuranceRequest.selectedPlan}"></span> | Total Price: RM <span th:text="${insuranceRequest.finalPrice}"></span></p>
+
+<form th:action="@{/page4}" th:object="${insuranceRequest}" method="post">
+
+    <label for="fullName">Full Name (as per NRIC):</label>
+    <input type="text" th:field="*{fullName}" id="fullName"><br>
+    <div th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" style="color: red;">Name Error</div>
+
+    <label for="nric">NRIC (12 digits yymmddxxxxxx):</label>
+    <input type="text" th:field="*{nric}" id="nric" maxlength="12"><br>
+    <div th:if="${#fields.hasErrors('nric')}" th:errors="*{nric}" style="color: red;">NRIC Error</div>
+
+    <label for="email">Email:</label>
+    <input type="text" th:field="*{email}" id="email"><br>
+    <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;">Email Error</div>
+
+    <label for="mobileNo">Mobile No (starts with 01, 9-11 digits):</label>
+    <input type="text" th:field="*{mobileNo}" id="mobileNo"><br>
+    <div th:if="${#fields.hasErrors('mobileNo')}" th:errors="*{mobileNo}" style="color: red;">Mobile Error</div>
+
+    <label for="address1">Address Line 1:</label>
+    <input type="text" th:field="*{address1}" id="address1"><br>
+    <div th:if="${#fields.hasErrors('address1')}" th:errors="*{address1}" style="color: red;">Address 1 Error</div>
+
+    <label for="address2">Address Line 2 (Optional):</label>
+    <input type="text" th:field="*{address2}" id="address2"><br>
+
+    <label for="postCode">Post Code (5 digits):</label>
+    <input type="text" th:field="*{postCode}" id="postCode" maxlength="5"><br>
+    <div th:if="${#fields.hasErrors('postCode')}" th:errors="*{postCode}" style="color: red;">Post Code Error</div>
+
+    <button type="submit">Review Summary</button>
+</form>
+</body>
+</html>
+</title>
+</head>
+<body>
+
+</body>
+</html>

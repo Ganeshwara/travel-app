@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Purchase Success</title>
+</head>
+<body>
+<h1>Purchase Successful!</h1>
+<p>Your new Travel Insurance Policy has been successfully purchased and saved to the database.</p>
+
+<div th:if="${policyId}">
+    <p style="font-size: 1.2em; color: blue;">Policy ID: <strong th:text="${policyId}"></strong></p>
+</div>
+
+<p><a th:href="@{/}">Start a New Insurance Request</a></p>
+</body>
+</html>

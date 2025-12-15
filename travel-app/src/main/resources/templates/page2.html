@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Step 2: Plan Selection</title>
+</head>
+<body>
+<h1>Travel Insurance - Step 2/4</h1>
+<h2>Plan Details</h2>
+
+<p>Coverage: <span th:text="${insuranceRequest.coverageType}"></span> | Area: <span th:text="${insuranceRequest.areaOfTravel}"></span> | Duration: <span th:text="${durationDays}"></span> days</p>
+
+<div style="display: flex; gap: 20px;">
+
+    <div style="border: 1px solid black; padding: 15px;">
+        <h3>Plan A</h3>
+        <p>Total Premium: RM <span th:text="${#numbers.formatDecimal(priceA, 1, 'COMMA', 2, 'POINT')}">0.00</span></p>
+        <form th:action="@{/page3}" method="post">
+            <input type="hidden" name="selectedPlan" value="Plan A">
+            <input type="hidden" name="finalPrice" th:value="${priceA}">
+            <button type="submit">Choose Plan A</button>
+        </form>
+    </div>
+
+    <div style="border: 1px solid black; padding: 15px;">
+        <h3>Plan B</h3>
+        <p>Total Premium: RM <span th:text="${#numbers.formatDecimal(priceB, 1, 'COMMA', 2, 'POINT')}">0.00</span></p>
+        <form th:action="@{/page3}" method="post">
+            <input type="hidden" name="selectedPlan" value="Plan B">
+            <input type="hidden" name="finalPrice" th:value="${priceB}">
+            <button type="submit">Choose Plan B</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

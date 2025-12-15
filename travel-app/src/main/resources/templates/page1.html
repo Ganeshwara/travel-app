@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Step 1: Coverage Selection</title>
+</head>
+<body>
+<h1>Travel Insurance - Step 1/4</h1>
+<h2>Select Coverage and Area of Travel</h2>
+
+<form th:action="@{/page2}" th:object="${insuranceRequest}" method="post">
+
+    <h3>Coverage</h3>
+    <input type="radio" th:field="*{coverageType}" value="SINGLE" id="single">
+    <label for="single">SINGLE TRIP (Max 180 days)</label><br>
+
+    <input type="radio" th:field="*{coverageType}" value="ANNUAL" id="annual">
+    <label for="annual">ANNUAL TRIP (Must be 365 days)</label><br>
+
+    <div th:if="${#fields.hasErrors('coverageType')}" th:errors="*{coverageType}" style="color: red;">Coverage Error</div>
+
+    <h3>Area of Travel</h3>
+    <div th:if="${#fields.hasErrors('areaOfTravel')}" th:errors="*{areaOfTravel}" style="color: red;">Area Error</div>
+
+    <p>
+        <input type="radio" th:field="*{areaOfTravel}" value="AREA 1" id="area1">
+        <label for="area1">
+            <strong>AREA 1:</strong> Australia, Brunei, Cambodia, China, Hong Kong, India, Indonesia, Japan, Korea, Laos, Macau, Maldives, Myanmar, New Zealand, Pakistan, Philippines, Singapore, Sri Lanka, Taiwan, Thailand and Vietnam.
+        </label>
+    </p>
+
+    <p>
+        <input type="radio" th:field="*{areaOfTravel}" value="AREA 2" id="area2">
+        <label for="area2">
+            <strong>AREA 2:</strong> Europe, Bhutan, Tibet, Nepal and Mongolia and countries in Area 1.
+        </label>
+    </p>
+
+    <p>
+        <input type="radio" th:field="*{areaOfTravel}" value="AREA 3" id="area3">
+        <label for="area3">
+            <strong>AREA 3:</strong> Worldwide and countries in Area 1 and 2 but excluding Afghanistan, Cuba, Democratic Republic of Congo, Iran, Iraq, Sudan and Syria.
+        </label>
+    </p>
+
+    <p>
+        <input type="radio" th:field="*{areaOfTravel}" value="AREA 4" id="area4">
+        <label for="area4">
+            <strong>AREA 4:</strong> Malaysia (single trip between Peninsular and East Malaysia and vice versa)
+        </label>
+        <small th:if="*{coverageType == 'ANNUAL'}" style="color: blue;">(Note: Area 4 is not applicable for Annual Coverage - validation handled by controller.)</small>
+    </p>
+
+
+    <h3>Travel Dates</h3>
+    <label for="startDate">Start Date:</label>
+    <input type="date" th:field="*{startDate}" id="startDate"><br>
+    <div th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}" style="color: red;">Start Date Error</div>
+
+    <label for="endDate">End Date:</label>
+    <input type="date" th:field="*{endDate}" id="endDate"><br>
+    <div th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}" style="color: red;">End Date Error</div>
+
+    <p th:if="${dateError}" th:text="${dateError}" style="color: red;"></p>
+
+    <button type="submit">Proceed to Plan Selection</button>
+</form>
+</body>
+</html>
